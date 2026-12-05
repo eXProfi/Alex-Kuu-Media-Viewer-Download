@@ -3,16 +3,33 @@
 A fast photo, video and music viewer for Windows: camera RAW files, video with
 transparency, clean sound, and neighbouring files prepared ahead of time.
 
-Быстрый просмотрщик фото, видео и музыки для Windows: RAW с камер, видео с
-прозрачностью, чистый звук и предзагрузка соседних файлов.
+- **Program page:** https://exprofi.github.io/Alex-Kuu-Media-Viewer-Download/
+- **Download:** [latest release](https://github.com/eXProfi/Alex-Kuu-Media-Viewer-Download/releases/latest)
+  (Windows 10 and 11, 64-bit)
 
-- **Program page / Страница программы:** https://exprofi.github.io/Alex-Kuu-Media-Viewer-Download/
-- **Download / Скачать:** [latest release](https://github.com/eXProfi/Alex-Kuu-Media-Viewer-Download/releases/latest)
+This repository holds the program page, the installers and the source of the
+program's open-source part. The program checks the latest release here and
+tells you when a newer version is out.
 
-This repository holds only the program page and the installers. The program
-checks the latest release here and tells you when a newer version is out.
+## Open-source parts
 
-Этот репозиторий содержит только страницу программы и установщики. Программа
-смотрит последний релиз здесь и сообщает, когда выходит новая версия.
+- **Alex Kuu RAW Helper** ([raw-helper](raw-helper)) reads camera RAW files
+  for the viewer with [rawler](https://crates.io/crates/rawler), the decoder of
+  [dnglab](https://github.com/dnglab/dnglab). It is a separate program that
+  the viewer starts like any other tool, licensed under the GNU LGPL 2.1. Its
+  folder here is its complete source, and every release carries
+  `Alex-Kuu-RAW-Helper-<version>-source.zip` with the source of that release
+  and the exact rawler package it was built with. The helper's
+  [README](raw-helper/README.md) explains how to build it and how to use a
+  modified helper or rawler with the viewer.
+- **FFmpeg** is not part of the download. During installation, Setup offers to
+  download the FFmpeg "essentials" build from
+  [gyan.dev](https://www.gyan.dev/ffmpeg/builds/), the Windows build site named
+  on [ffmpeg.org](https://ffmpeg.org/download.html), checks that the file is
+  the expected one, and places it in the `ffmpeg` folder of the program.
+  FFmpeg is licensed under the GNU GPL 3 by its authors; its license and build
+  notes are installed beside it.
+
+## Copyright
 
 © Alex Kuu 2026 · © Oleksii Akhrimenko 2026 · Contact: https://github.com/eXProfi

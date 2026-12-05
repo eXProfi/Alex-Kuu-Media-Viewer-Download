@@ -1,0 +1,32 @@
+# © Alex Kuu 2026
+# © Oleksii Akhrimenko 2026
+#
+# Alex Kuu RAW Helper: a small separate program that reads camera RAW files
+# with rawler (dnglab) for Alex Kuu Media Viewer. Licensed LGPL-2.1, like
+# rawler. It is its own Cargo workspace with its own Cargo.lock, so this
+# folder builds on its own exactly as it is published.
+[package]
+name = "alex-kuu-raw-helper"
+version = "0.3.0"
+authors = ["Alex Kuu", "Oleksii Akhrimenko"]
+license = "LGPL-2.1-only"
+description = "Reads camera RAW files with rawler for Alex Kuu Media Viewer, over a pipe"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[dependencies]
+# dnglab's RAW decoder, LGPL-2.1.
+rawler = { version = "=0.8.0", default-features = false }
+image = { version = "=0.25.10", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[workspace]
+
+[profile.dev]
+# Development builds decode real camera files; unoptimized decoding is too slow.
+opt-level = 2
+
+[profile.release]
+codegen-units = 1

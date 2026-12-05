@@ -59,6 +59,7 @@
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
   footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; text-align: center; }
   footer a { color: var(--muted); }
+  footer .notice { max-width: 760px; margin: 0 auto 14px; line-height: 1.5; }
   [data-lang] { display: none; }
   html[lang="ru"] [data-lang="ru"], html[lang="en"] [data-lang="en"] { display: revert; }
 </style>
@@ -117,6 +118,12 @@
   </section>
 
   <footer>
+    <p class="notice" data-lang="ru">FFmpeg (GPLv3) не входит в установщик: он предлагает скачать его с
+      <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>. RAW-файлы читает отдельная программа Alex Kuu RAW Helper
+      на основе rawler, с открытым кодом под LGPL-2.1: <a href="https://github.com/eXProfi/Alex-Kuu-Media-Viewer-Download/tree/main/raw-helper">исходники</a>.</p>
+    <p class="notice" data-lang="en">FFmpeg (GPLv3) is not part of the installer: Setup offers to download it from
+      <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>. Camera RAW files are read by a separate program,
+      Alex Kuu RAW Helper, built on rawler and open source under the LGPL 2.1: <a href="https://github.com/eXProfi/Alex-Kuu-Media-Viewer-Download/tree/main/raw-helper">source</a>.</p>
     © Alex Kuu 2026 · © Oleksii Akhrimenko 2026 ·
     <a href="https://github.com/eXProfi">github.com/eXProfi</a> ·
     <a href="https://github.com/eXProfi/Alex-Kuu-Media-Viewer-Download/releases"><span data-lang="ru">Все версии</span><span data-lang="en">All versions</span></a>
