@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Kuu Media Viewer</title>
+<meta name="description" content="Быстрый просмотрщик фото, видео и музыки для Windows: RAW, видео с прозрачностью, чистый звук, предзагрузка соседних файлов.">
+<style>
+  :root {
+    --bg: #0b1020;
+    --ink: #eef2fb;
+    --muted: #a9b3c9;
+    --accent: #4c8dff;
+    --glass: rgba(255, 255, 255, 0.07);
+    --rim: rgba(255, 255, 255, 0.16);
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    font: 17px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 600px at 12% -10%, #24407a 0%, transparent 60%),
+      radial-gradient(900px 600px at 100% 10%, #3b2466 0%, transparent 55%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; justify-content: flex-end; padding: 18px 0 0; }
+  .lang { display: flex; gap: 4px; padding: 4px; border-radius: 10px;
+          background: var(--glass); border: 1px solid var(--rim); }
+  .lang button { font: inherit; font-size: 14px; color: var(--muted); background: none;
+                 border: 0; border-radius: 7px; padding: 4px 12px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { color: #fff; background: rgba(255,255,255,0.14); }
+  .hero { text-align: center; padding: 56px 0 36px; }
+  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 auto 30px; }
+  .download {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 14px 34px; border-radius: 14px; text-decoration: none; color: #fff;
+    background: linear-gradient(180deg, #5b97ff, #3a74e6);
+    box-shadow: 0 10px 30px rgba(58, 116, 230, 0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+    font-weight: 600; font-size: 20px;
+  }
+  .download:hover { filter: brightness(1.08); }
+  .download:focus-visible, .lang button:focus-visible { outline: 3px solid #9cc0ff; outline-offset: 3px; }
+  .download small { font-weight: 400; font-size: 14px; opacity: 0.85; }
+  .req { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .slides { display: grid; gap: 28px; padding: 24px 0 8px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px;
+               border: 1px solid var(--rim); box-shadow: 0 18px 50px rgba(0,0,0,0.45); }
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px; padding: 40px 0; }
+  .card { padding: 20px 22px; border-radius: 16px; background: var(--glass);
+          border: 1px solid var(--rim); backdrop-filter: blur(14px); }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; text-align: center; }
+  footer a { color: var(--muted); }
+  [data-lang] { display: none; }
+  html[lang="ru"] [data-lang="ru"], html[lang="en"] [data-lang="en"] { display: revert; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="lang" role="group" aria-label="Language / Язык">
+      <button type="button" data-set="ru" aria-pressed="true">Русский</button>
+      <button type="button" data-set="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Alex Kuu Media Viewer</h1>
+    <p class="lead" data-lang="ru">Быстрый просмотрщик фото, видео и музыки для Windows. Открывает RAW с камер, видео с прозрачностью и играет музыку с чистым звуком.</p>
+    <p class="lead" data-lang="en">A fast photo, video and music viewer for Windows. Opens camera RAW files and video with transparency, and plays music with clean sound.</p>
+    <a class="download" id="download" href="https://github.com/eXProfi/Alex-Kuu-Media-Viewer-Download/releases/latest">
+      <span data-lang="ru">Скачать бесплатно</span><span data-lang="en">Free download</span>
+      <small id="version"><span data-lang="ru">установщик для Windows</span><span data-lang="en">Windows installer</span></small>
+    </a>
+    <p class="req" data-lang="ru">Windows 10 и 11, 64-бит. Программа сама сообщает, когда выходит новая версия.</p>
+    <p class="req" data-lang="en">Windows 10 and 11, 64-bit. The app tells you when a new version is out.</p>
+  </section>
+
+  <section class="slides" aria-label="Возможности / Features">
+    <figure data-lang="ru"><img src="images/slide-1-ru.png" width="960" height="470" alt="График: файл с предзагрузкой открывается в разы быстрее"></figure>
+    <figure data-lang="en"><img src="images/slide-1-en.png" width="960" height="470" alt="Chart: a preloaded file opens many times faster"></figure>
+    <figure data-lang="ru"><img src="images/slide-2-ru.png" width="960" height="470" alt="RAW-файлы с камер" loading="lazy"></figure>
+    <figure data-lang="en"><img src="images/slide-2-en.png" width="960" height="470" alt="Camera RAW files" loading="lazy"></figure>
+    <figure data-lang="ru"><img src="images/slide-3-ru.png" width="960" height="470" alt="Поддерживаемые форматы" loading="lazy"></figure>
+    <figure data-lang="en"><img src="images/slide-3-en.png" width="960" height="470" alt="Supported formats" loading="lazy"></figure>
+    <figure data-lang="ru"><img src="images/slide-4-ru.png" width="960" height="470" alt="Видео с прозрачностью" loading="lazy"></figure>
+    <figure data-lang="en"><img src="images/slide-4-en.png" width="960" height="470" alt="Video with transparency" loading="lazy"></figure>
+    <figure data-lang="ru"><img src="images/slide-5-ru.png" width="960" height="470" alt="Быстрое воспроизведение видео" loading="lazy"></figure>
+    <figure data-lang="en"><img src="images/slide-5-en.png" width="960" height="470" alt="Fast video playback" loading="lazy"></figure>
+    <figure data-lang="ru"><img src="images/slide-6-ru.png" width="960" height="470" alt="Чистый звук" loading="lazy"></figure>
+    <figure data-lang="en"><img src="images/slide-6-en.png" width="960" height="470" alt="Clean sound" loading="lazy"></figure>
+    <figure data-lang="ru"><img src="images/slide-7-ru.png" width="960" height="470" alt="Визуализация музыки HUD" loading="lazy"></figure>
+    <figure data-lang="en"><img src="images/slide-7-en.png" width="960" height="470" alt="HUD music visualizer" loading="lazy"></figure>
+  </section>
+
+  <section class="points">
+    <div class="card"><h3 data-lang="ru">Предзагрузка</h3><h3 data-lang="en">Preloading</h3>
+      <p data-lang="ru">Пока вы смотрите один файл, соседние уже готовятся в фоне. Следующий открывается без ожидания.</p>
+      <p data-lang="en">While you look at one file, its neighbours are prepared in the background. The next one opens without waiting.</p></div>
+    <div class="card"><h3 data-lang="ru">Кеш миниатюр</h3><h3 data-lang="en">Thumbnail cache</h3>
+      <p data-lang="ru">Папка, которую вы уже открывали, показывается сразу, даже если в ней тысячи файлов.</p>
+      <p data-lang="en">A folder you have opened before shows up at once, even with thousands of files.</p></div>
+    <div class="card"><h3 data-lang="ru">Отрисовка на видеокарте</h3><h3 data-lang="en">GPU rendering</h3>
+      <p data-lang="ru">Огромные снимки и рендеры выводятся частями и остаются отзывчивыми.</p>
+      <p data-lang="en">Huge photos and renders are drawn in tiles and stay responsive.</p></div>
+    <div class="card"><h3 data-lang="ru">Девять языков</h3><h3 data-lang="en">Nine languages</h3>
+      <p data-lang="ru">Русский, English, Українська, Deutsch, Français, Español, Português, 日本語, 한국어.</p>
+      <p data-lang="en">English, Русский, Українська, Deutsch, Français, Español, Português, 日本語, 한국어.</p></div>
+  </section>
+
+  <footer>
+    © Alex Kuu 2026 · © Oleksii Akhrimenko 2026 ·
+    <a href="https://github.com/eXProfi">github.com/eXProfi</a> ·
+    <a href="https://github.com/eXProfi/Alex-Kuu-Media-Viewer-Download/releases"><span data-lang="ru">Все версии</span><span data-lang="en">All versions</span></a>
+  </footer>
+</div>
+<script>
+  // Language: the visitor's choice, else the browser language.
+  const root = document.documentElement;
+  function setLang(lang) {
+    root.lang = lang;
+    document.querySelectorAll(".lang button").forEach(b =>
+      b.setAttribute("aria-pressed", String(b.dataset.set === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  setLang(saved || (/^(ru|uk|be|kk)/i.test(navigator.language) ? "ru" : "en"));
+  document.querySelectorAll(".lang button").forEach(b =>
+    b.addEventListener("click", () => setLang(b.dataset.set)));
+
+  // The button links to the latest release page; when GitHub answers, it
+  // points straight at the installer and shows its version.
+  fetch("https://api.github.com/repos/eXProfi/Alex-Kuu-Media-Viewer-Download/releases/latest")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(release => {
+      const setup = (release.assets || []).find(a => /setup\.exe$/i.test(a.name));
+      if (setup) document.getElementById("download").href = setup.browser_download_url;
+      const v = release.tag_name.replace(/^v/i, "");
+      document.getElementById("version").innerHTML =
+        `<span data-lang="ru">версия ${v}, установщик для Windows</span>` +
+        `<span data-lang="en">version ${v}, Windows installer</span>`;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
