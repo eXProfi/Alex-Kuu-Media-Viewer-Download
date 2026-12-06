@@ -7,7 +7,7 @@
 # folder builds on its own exactly as it is published.
 [package]
 name = "alex-kuu-raw-helper"
-version = "0.3.1"
+version = "0.3.2"
 authors = ["Alex Kuu", "Oleksii Akhrimenko"]
 license = "LGPL-2.1-only"
 description = "Reads camera RAW files with rawler for Alex Kuu Media Viewer, over a pipe"

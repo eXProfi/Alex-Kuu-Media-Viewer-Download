@@ -64,7 +64,7 @@ The viewer works with any helper that speaks the protocol below.
 Every message starts with one line of JSON. On start the helper writes:
 
 ```json
-{"helper":"alex-kuu-raw-helper","version":"0.3.1","protocol":1}
+{"helper":"alex-kuu-raw-helper","version":"0.3.2","protocol":1}
 ```
 
 Requests, one at a time:

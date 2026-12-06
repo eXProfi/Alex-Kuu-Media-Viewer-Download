@@ -8,7 +8,8 @@ transparency, clean sound, and neighbouring files prepared ahead of time.
   (Windows 10 and 11, 64-bit)
 
 This repository holds the program page, the installers and the source of the
-program's open-source part. The program checks the latest release here and
+program's open-source part. The program itself is free to use; its code is
+closed (see [License](#license)). The program checks the latest release here and
 tells you when a newer version is out. From version 0.3.1 an installed copy
 updates itself with one click: it downloads the new installer from this page,
 checks that it is the published file and runs it.
@@ -34,6 +35,18 @@ checks that it is the published file and runs it.
   program.
   FFmpeg is licensed under the GNU GPL 3 by its authors; its license and build
   notes are installed beside it.
+
+## License
+
+Alex Kuu Media Viewer is free, closed-source software. From version 0.3.2 it
+comes with a freeware license agreement (English and Russian), which Setup
+shows before installing and installs as `LICENSE` beside the program: free use
+on any number of devices, for personal and commercial purposes; the unchanged
+installer may be shared free of charge. Versions up to 0.3.1 were released
+under the GNU GPL 3, and copies of those versions keep that license.
+
+The open-source parts above keep their own licenses: the
+[raw-helper](raw-helper) folder is under the GNU LGPL 2.1.
 
 ## Copyright
 
