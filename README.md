@@ -9,7 +9,9 @@ transparency, clean sound, and neighbouring files prepared ahead of time.
 
 This repository holds the program page, the installers and the source of the
 program's open-source part. The program checks the latest release here and
-tells you when a newer version is out.
+tells you when a newer version is out. From version 0.3.1 an installed copy
+updates itself with one click: it downloads the new installer from this page,
+checks that it is the published file and runs it.
 
 ## Open-source parts
 
@@ -25,8 +27,11 @@ tells you when a newer version is out.
 - **FFmpeg** is not part of the download. During installation, Setup offers to
   download the FFmpeg "essentials" build from
   [gyan.dev](https://www.gyan.dev/ffmpeg/builds/), the Windows build site named
-  on [ffmpeg.org](https://ffmpeg.org/download.html), checks that the file is
-  the expected one, and places it in the `ffmpeg` folder of the program.
+  on [ffmpeg.org](https://ffmpeg.org/download.html). When FFmpeg is still
+  missing (a portable copy, a skipped or failed download), the program
+  downloads the same build itself when it starts. Either way the file is
+  checked to be the expected one and placed in the `ffmpeg` folder of the
+  program.
   FFmpeg is licensed under the GNU GPL 3 by its authors; its license and build
   notes are installed beside it.
 

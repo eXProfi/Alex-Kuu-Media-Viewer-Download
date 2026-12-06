@@ -25,7 +25,7 @@ checksum = "aae1277d39aeec15cb388266ecc24b11c80469deae6067e17a1a7aa9e5c1f234"
 
 [[package]]
 name = "alex-kuu-raw-helper"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "image",
  "rawler",
