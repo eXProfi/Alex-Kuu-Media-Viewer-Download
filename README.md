@@ -1,18 +1,134 @@
 # Alex Kuu Media Viewer
 
-A fast photo, video and music viewer for Windows: camera RAW files, video with
-transparency, clean sound, and neighbouring files prepared ahead of time.
+**A fast, stable media viewer for Windows: image viewer, video player and music
+player in one native app. Free.**
 
-- **Program page:** https://exprofi.github.io/Alex-Kuu-Media-Viewer-Download/
 - **Download:** [latest release](https://github.com/eXProfi/Alex-Kuu-Media-Viewer-Download/releases/latest)
-  (Windows 10 and 11, 64-bit)
+  (Windows 10 and 11, 64-bit; no administrator rights needed)
+- **Program page:** https://exprofi.github.io/Alex-Kuu-Media-Viewer-Download/
+
+I built this program for myself, for everyday work with high-resolution graphics
+and video, where stability and speed matter most. It is very stable, and because
+it prepares and caches neighbouring files ahead of time it opens them almost
+instantly. It keeps growing around what designers actually need in their daily
+work, so ideas and bug reports are welcome in [Issues](../../issues).
+
+![Media Explorer with a dense photo mosaic](images/screens/gallery.jpg)
+
+| Image viewer | Video player | Music player |
+|---|---|---|
+| ![Full-resolution photo in the viewer](images/screens/image-viewer.jpg) | ![Video playback with transport controls](images/screens/video-player.jpg) | ![Music playback with the Northern lights visualizer](images/screens/music-player.jpg) |
+
+## Why it is fast
+
+- **Preloading.** While you look at one file, the neighbouring images, videos
+  and audio tracks are decoded and prepared in the background. Moving to the
+  next file usually takes no visible time.
+- **Persistent thumbnail cache.** Thumbnails are stored in a local catalog. A
+  folder you have opened before shows up immediately, even with thousands of
+  files.
+- **GPU rendering.** The interface and media are drawn through Direct3D 11.
+  Very large images are displayed in tiles, so huge scans and renders stay
+  responsive.
+- **Bounded memory.** Decoding, caches and previews have explicit memory limits.
+  A broken or oversized file is reported and skipped; it never takes the app
+  down.
+
+## Features
+
+### Image viewer
+
+- JPEG, PNG, WebP, TIFF, BMP, HEIC, AVIF, JPEG XL and SVG, plus animated GIF,
+  APNG, animated WebP and AVIF sequences.
+- Camera RAW files: NEF, NRW, CR2, CR3, CRW, ARW, DNG, RAF, ORF, RW2, PEF, SRW
+  and other formats of the [dnglab](https://github.com/dnglab/dnglab) decoder.
+- Media Explorer with a folder tree and several layouts: dense mosaic without
+  gaps, tiles, tiles with info or table, icons, list and a details table with
+  resizable columns.
+- Sort by name, date, size or a stable random order. Filter by name or by type
+  (images, video, audio, text, archives), and view a folder recursively with
+  all of its subfolders.
+- Fit to window, 1:1 pixels, smooth zoom and pan. Wheel and arrow-key navigation
+  through the folder.
+- Inspector with dimensions, colour depth, alpha channel, an RGB/luminance
+  histogram and embedded EXIF, XMP and ICC metadata.
+- Transparency shown on a checkerboard or on a canvas colour of your choice.
+- Quick edits in the Viewer and in full screen: crop (**C**, drag a frame,
+  **Enter**), rotate, mirror and resize. **Ctrl+S** saves the result as a new
+  numbered file or over the original, and replacing the original can be undone.
+  Moving to another file asks before an unsaved edit is lost.
+
+### Video player
+
+- MP4, MKV, WebM, MOV, AVI, M4V, MPEG, WMV, FLV, TS, M2TS, OGV, 3GP, VOB, MXF
+  and more, through Windows Media Foundation, with FFmpeg for formats Windows
+  cannot open.
+- Video with transparency is shown over the checkerboard or canvas colour.
+- Crop and resize video the same way as images: the result is re-encoded with
+  its sound kept (MP4, MOV and MKV as H.264, WebM as VP9).
+- Seek bar, volume, play orders (single file, folder in order, repeat, shuffle)
+  and full screen with a blurred backdrop from the current frame.
+- Video thumbnails can play silently in the grid, or start when you hover over
+  them, with sound only for the clip under the pointer.
+
+### Music player
+
+- MP3, FLAC, WAV, OGG, Opus, M4A/AAC and WMA, played through WASAPI.
+- Waveform seek bar, play orders for whole folders, and listening presets
+  (Uncoloured, Gentle softening, Soft, Warm, More detail, Soft detail) for quick
+  A/B comparison.
+- Real-time visualizers: spectrum, radial spectrum, waves over water, two
+  northern-lights scenes, a HUD with adjustable bokeh optics and a Christmas tree
+  HUD. Each can also serve as a blurred backdrop for the whole window.
+
+### Files and conversion
+
+- Rename, copy, move and create folders with explicit conflict handling.
+  Nothing is overwritten without confirmation.
+- **Delete** moves the selected files to the Recycle Bin, **Shift+Delete**
+  deletes them permanently. Both ask for confirmation: **Enter** confirms,
+  **Esc** cancels.
+- Conversion queue to JPEG, PNG, WebP (lossless), AVIF, GIF, APNG, PNG
+  sequences, MP4 (H.264) and WebM (VP9/VP8), with control over quality,
+  transparency and animation. Results are written next to the originals; the
+  originals are never modified.
+
+### Interface
+
+- Frosted-glass interface that takes its colours from the current media, with a
+  panel to tune refraction, blur and highlights. It can be turned off.
+- Resizable panels, workspace layout presets, customizable keyboard shortcuts and
+  a reduced-motion mode.
+- Nine interface languages: English, Русский, Українська, Deutsch, Français,
+  Español, Português (Brasil), 日本語 and 한국어. The seven newer translations were
+  machine-assisted, so corrections from native speakers are especially welcome.
+
+![The interface in Japanese](images/screens/localized-japanese.jpg)
+
+### Automation for AI agents
+
+A built-in [MCP](https://modelcontextprotocol.io) server lets AI assistants and
+scripts control the same running application: open folders, select files,
+switch modes, convert, capture the window and read the full UI state. It uses
+the same state as the visible window; there is no separate hidden copy.
+
+## Installing and updating
+
+- Run `Alex-Kuu-Media-Viewer-Modular-<version>-x64-Setup.exe` from the
+  [latest release](https://github.com/eXProfi/Alex-Kuu-Media-Viewer-Download/releases/latest).
+  It installs for the current user and shows the license agreement first.
+- FFmpeg, needed for video, part of the audio formats and conversions, is
+  downloaded during installation or by the program itself (see below).
+- The program checks this page for new versions. From version 0.3.1 an
+  installed copy updates itself with one click on **Update**: it downloads the
+  new installer from this page, checks that it is the published file, runs it
+  and opens again. Settings and the catalog stay.
+
+## About this repository
 
 This repository holds the program page, the installers and the source of the
 program's open-source part. The program itself is free to use; its code is
-closed (see [License](#license)). The program checks the latest release here and
-tells you when a newer version is out. From version 0.3.1 an installed copy
-updates itself with one click: it downloads the new installer from this page,
-checks that it is the published file and runs it.
+closed (see [License](#license)).
 
 ## Open-source parts
 
