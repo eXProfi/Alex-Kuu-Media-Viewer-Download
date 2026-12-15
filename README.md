@@ -45,9 +45,12 @@ work, so ideas and bug reports are welcome in [Issues](../../issues).
 - Media Explorer with a folder tree and several layouts: dense mosaic without
   gaps, tiles, tiles with info or table, icons, list and a details table with
   resizable columns.
+- Folder cards show sample images from each folder; folders and files share
+  one listing in every layout, and a toolbar button shows or hides the folders.
 - Sort by name, date, size or a stable random order. Filter by name or by type
   (images, video, audio, text, archives), and view a folder recursively with
-  all of its subfolders.
+  all of its subfolders: files appear as each subfolder is read, so even a huge
+  tree can be browsed at once.
 - Fit to window, 1:1 pixels, smooth zoom and pan. Wheel and arrow-key navigation
   through the folder.
 - Inspector with dimensions, colour depth, alpha channel, an RGB/luminance
@@ -85,6 +88,9 @@ work, so ideas and bug reports are welcome in [Issues](../../issues).
 
 - Rename, copy, move and create folders with explicit conflict handling.
   Nothing is overwritten without confirmation.
+- Copy, cut and paste files with **Ctrl+C**, **Ctrl+X** and **Ctrl+V** through
+  the Windows clipboard, so files move between the viewer and Explorer. Each
+  action asks for confirmation; the confirmations can be turned off in Settings.
 - **Delete** moves the selected files to the Recycle Bin, **Shift+Delete**
   deletes them permanently. Both ask for confirmation: **Enter** confirms,
   **Esc** cancels.
