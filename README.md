@@ -105,6 +105,9 @@ work, so ideas and bug reports are welcome in [Issues](../../issues).
   panel to tune refraction, blur and highlights. It can be turned off.
 - Resizable panels, workspace layout presets, customizable keyboard shortcuts and
   a reduced-motion mode.
+- The playback controls stand above the Preview and Properties tabs of the left
+  panel and stay there in both, for music, video, photos and GIFs: a file keeps
+  playing, and can be paused, rewound or skipped, while you read its properties.
 - Nine interface languages: English, Русский, Українська, Deutsch, Français,
   Español, Português (Brasil), 日本語 and 한국어. The seven newer translations were
   machine-assisted, so corrections from native speakers are especially welcome.
@@ -128,7 +131,13 @@ the same state as the visible window; there is no separate hidden copy.
 - The program checks this page for new versions. From version 0.3.1 an
   installed copy updates itself with one click on **Update**: it downloads the
   new installer from this page, checks that it is the published file, runs it
-  and opens again. Settings and the catalog stay.
+  and opens again. Your settings stay.
+- Settings, the thumbnail cache, the conversion queue and temporary files are
+  kept in the `data` folder next to the program, on the drive you installed it
+  to. Versions up to 0.3.3 kept them in
+  `%LOCALAPPDATA%\AlexKuu\MediaViewerModular`: the first start of a newer version
+  brings the settings and the conversion queue over and removes that folder.
+  Uninstalling the program leaves `data` in place.
 
 ## About this repository
 
